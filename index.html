@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manav Oza — Data Science, ML & Computer Engineering Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Mona Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            primary: '#0D0C22',
+            secondary: '#6E6D7A',
+            tertiary: '#E7E7E9',
+            neutral: '#F6F6F9',
+            surface: '#FFFFFF',
+            accent: '#FF1C0C',
+            'accent-soft': '#FFF0EF',
+            coral: '#E86144',
+            'coral-track': '#F3ECE8',
+            border: '#E5E7EB',
+            muted: '#C7C7D1',
+            success: '#4CAF50',
+            error: '#E5484D',
+          },
+          borderRadius: {
+            'card': '8px',
+            'panel': '16px',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Mona Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #0D0C22;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #0D0C22 0%, #FF1C0C 100%);
+      z-index: 100;
+      width: 0%;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; }
+
+    /* Subtle Floating Animation for Hero Card */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* Card Hover Elevation (No black hover border) */
+    .dribbble-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .dribbble-card:hover {
+      transform: translateY(-3px);
+      border-color: #E5E7EB;
+      box-shadow: 0 10px 26px -12px rgba(13, 12, 34, 0.1);
+    }
+
+    /* Layered Project Thumbnail */
+    .project-thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 8px;
+      background: #F6F6F9;
+      border: 1px solid #E5E7EB;
+      overflow: hidden;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+    }
+    .project-thumb-back {
+      position: absolute;
+      right: 8px;
+      top: 10px;
+      width: 60%;
+      height: 80%;
+      border-radius: 6px;
+      object-fit: cover;
+      opacity: 0.75;
+      transform: rotate(2deg);
+      transition: transform 0.3s ease;
+    }
+    .project-thumb-front {
+      position: relative;
+      z-index: 2;
+      width: 74%;
+      height: 88%;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 8px 20px rgba(13, 12, 34, 0.12);
+      transition: transform 0.3s ease;
+    }
+    .dribbble-card:hover .project-thumb-front {
+      transform: translateY(-2px) scale(1.015);
+    }
+    .dribbble-card:hover .project-thumb-back {
+      transform: rotate(3.5deg) translateX(2px);
+    }
+
+    /* Skill Icon Tiles */
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+      gap: 18px 12px;
+    }
+    .skill-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+      transition: transform 0.25s ease;
+    }
+    .skill-node:hover {
+      transform: translateY(-3px);
+    }
+    .skill-icon-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .skill-node:hover .skill-icon-box {
+      border-color: #FF1C0C;
+      box-shadow: 0 8px 18px rgba(255, 28, 12, 0.1);
+    }
+    .skill-icon-box img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+    }
+
+    /* SPI Progress Fill Animation */
+    .spi-bar-fill {
+      width: 0%;
+      transition: width 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Modal Backdrop Transition */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-dialog {
+      transform: scale(0.96) translateY(10px);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-dialog {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Hide scrollbar for horizontal pill filters */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-primary selection:bg-accent-soft selection:text-accent">
+
+  <!-- Top Scroll Progress Indicator -->
+  <div id="scroll-progress"></div>
+
+  <!-- Announcement Banner -->
+  <div class="bg-accent-soft border-b border-[#FADAD7] px-4 py-2.5 text-center">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 text-[12px] font-semibold text-primary">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-accent text-white text-[10px] font-bold tracking-wider uppercase">
+        <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span> Open to Opportunities
+      </span>
+      <span>B.E. Computer Engineering (2027) · Data Science, Machine Learning & Analytics Engineering</span>
+      <a href="#contact" class="underline decoration-accent underline-offset-2 font-bold text-accent hover:opacity-80 ml-1">Get in touch →</a>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-md border-b border-tertiary">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-[13px] tracking-tight group-hover:bg-accent transition-colors">
+          MO
+        </div>
+        <span class="font-bold text-[16px] tracking-tight text-primary">Manav Oza</span>
+      </a>
+
+      <!-- Center Nav Links -->
+      <nav class="hidden md:flex items-center gap-6 text-[13px] font-bold text-primary">
+        <a href="#about" class="hover:text-secondary transition-colors">About</a>
+        <a href="#projects" class="hover:text-secondary transition-colors">Projects</a>
+        <a href="#experience" class="hover:text-secondary transition-colors">Experience</a>
+        <a href="#skills" class="hover:text-secondary transition-colors">Skills</a>
+        <a href="#academics" class="hover:text-secondary transition-colors">Academics</a>
+        <a href="#certifications" class="hover:text-secondary transition-colors">Certifications</a>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2.5">
+        <a href="./images/resume.pdf" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-1.5 h-8 px-4 rounded-full bg-surface border border-border hover:bg-neutral text-[12px] font-bold text-primary transition-colors">
+          Resume PDF
+        </a>
+        <a href="https://github.com/manavoza4-143" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-1.5 h-8 px-4 rounded-full bg-surface border border-border hover:bg-neutral text-[12px] font-bold text-primary transition-colors">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="#contact"
+           class="inline-flex items-center justify-center h-9 px-5 rounded-full bg-primary hover:bg-primary/90 text-white text-[12px] font-bold transition-all">
+          Contact Me
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & About Section -->
+  <section id="about" class="pt-12 pb-16 sm:pt-16 sm:pb-24 px-5 sm:px-8 border-b border-tertiary">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Left Copy -->
+      <div class="lg:col-span-7 space-y-6 reveal">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral border border-border text-[12px] font-semibold text-secondary">
+          <span class="w-2 h-2 rounded-full bg-success"></span>
+          Gujarat, India · B.E. Computer Engineering (LDRP-ITR, KSV)
+        </div>
+
+        <h1 class="text-[36px] sm:text-[52px] font-semibold leading-[1.15] tracking-tight text-primary">
+          Building end-to-end <span class="text-accent">data pipelines</span> & predictive ML systems.
+        </h1>
+
+        <p class="text-[16px] sm:text-[18px] font-medium leading-[1.6] text-secondary max-w-2xl">
+          I'm <strong class="text-primary font-semibold">Oza Manav Maheshkumar</strong>, a final-year Computer Engineering student specializing in Data Science, Machine Learning, and Analytics Engineering. I design scalable lakehouse architectures in Databricks & PySpark, train production ML models, and build interactive decision dashboards.
+        </p>
+
+        <!-- Primary & Secondary CTA Cluster -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#projects"
+             class="inline-flex items-center justify-center h-[44px] px-6 rounded-full bg-primary hover:bg-primary/90 text-white text-[13px] font-bold transition-all">
+            Explore Projects
+          </a>
+          <a href="https://www.linkedin.com/in/manav-oza-7ba054286/" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 h-[44px] px-5 rounded-full bg-surface border border-border hover:bg-neutral text-primary text-[13px] font-bold transition-colors">
+            <svg class="w-4 h-4 text-[#0A66C2]" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            LinkedIn Profile
+          </a>
+          <button onclick="openContactModal('Repository Access Inquiry')"
+             class="inline-flex items-center gap-1.5 h-[44px] px-5 rounded-full bg-neutral hover:bg-tertiary/70 text-primary text-[13px] font-bold transition-colors">
+            Request Repo Access
+          </button>
+        </div>
+
+        <!-- Quick Facts Strip -->
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-tertiary max-w-xl">
+          <div>
+            <p class="text-[20px] font-bold text-primary">7+ Projects</p>
+            <p class="text-[12px] text-secondary font-medium">ML, Lakehouse & Full-Stack</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Profile Card -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-end reveal delay-200">
+        <div class="relative w-full max-w-[380px] animate-float">
+          <div class="dribbble-card p-5 bg-surface">
+            <div class="aspect-square w-full rounded-[12px] overflow-hidden bg-neutral border border-border relative">
+              <img
+                src="./images/profile.jpeg"
+                alt="Oza Manav Maheshkumar"
+                class="w-full h-full object-cover"
+                onerror="this.onerror=function(){this.style.display='none';document.getElementById('profile-fallback').style.display='flex';};this.src='./images/profile.jpg.jpeg';"
+              />
+              <div id="profile-fallback" style="display:none;" class="w-full h-full flex-col items-center justify-center bg-neutral text-center p-6">
+                <div class="w-20 h-20 rounded-full bg-primary text-white flex items-center justify-center text-2xl font-bold mb-3">MO</div>
+                <p class="text-[14px] font-bold text-primary">Manav Oza</p>
+                <p class="text-[12px] text-secondary mt-1">Profile image fallback</p>
+              </div>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between">
+              <div>
+                <h2 class="text-[16px] font-bold text-primary">Manav Oza</h2>
+                <p class="text-[12px] font-medium text-secondary">Data Science & ML Engineer</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-accent-soft text-accent text-[11px] font-bold">
+                Class of 2027
+              </span>
+            </div>
+
+            <div class="mt-4 pt-3.5 border-t border-tertiary flex items-center justify-between text-[12px] font-semibold text-secondary">
+              <span>LDRP-ITR · Gandhinagar</span>
+              <a href="tel:+919974893225" class="text-primary hover:text-accent transition-colors">+91 99748 93225</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Gallery Section -->
+  <section id="projects" class="py-16 sm:py-20 px-5 sm:px-8 border-b border-tertiary">
+    <div class="max-w-7xl mx-auto space-y-8">
+      <!-- Section Header & Pill Search Bar -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-accent">Selected Work</span>
+          <h2 class="text-[28px] sm:text-[36px] font-semibold text-primary mt-1">Engineering & Data Projects</h2>
+          <p class="text-[14px] text-secondary font-medium mt-1">Explore production pipelines, predictive ML models, and full-stack applications.</p>
+        </div>
+
+        <!-- Dribbble-style Pill Search Input -->
+        <div class="relative w-full md:w-[340px]">
+          <input
+            id="project-search"
+            type="text"
+            placeholder="Search Python, Databricks, XGBoost..."
+            class="w-full h-[48px] pl-5 pr-12 rounded-full bg-neutral border border-transparent focus:border-border focus:bg-surface focus:outline-none text-[14px] font-medium text-primary placeholder:text-secondary transition-all"
+          />
+          <button aria-label="Search projects" class="absolute right-1.5 top-1.5 w-9 h-9 rounded-full bg-accent text-white flex items-center justify-center hover:opacity-90 transition-opacity">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Pill Tabs -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 reveal delay-100" id="project-filters">
+        <button data-filter="all" class="filter-tab active h-9 px-4 rounded-full text-[12px] font-bold bg-primary text-white transition-colors shrink-0">All Projects</button>
+        <button data-filter="data-eng" class="filter-tab h-9 px-4 rounded-full text-[12px] font-semibold bg-surface border border-border text-primary hover:bg-neutral transition-colors shrink-0">Data Engineering</button>
+        <button data-filter="ml" class="filter-tab h-9 px-4 rounded-full text-[12px] font-semibold bg-surface border border-border text-primary hover:bg-neutral transition-colors shrink-0">Machine Learning & AI</button>
+        <button data-filter="analytics" class="filter-tab h-9 px-4 rounded-full text-[12px] font-semibold bg-surface border border-border text-primary hover:bg-neutral transition-colors shrink-0">EDA & BI Dashboards</button>
+        <button data-filter="fullstack" class="filter-tab h-9 px-4 rounded-full text-[12px] font-semibold bg-surface border border-border text-primary hover:bg-neutral transition-colors shrink-0">Full-Stack Web</button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal delay-200">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section (Kept only Edunet AI/ML credential & description) -->
+  <section id="experience" class="py-16 sm:py-20 px-5 sm:px-8 border-b border-tertiary bg-neutral/40">
+    <div class="max-w-7xl mx-auto space-y-8">
+      <div class="reveal">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-accent">Experience</span>
+        <h2 class="text-[28px] sm:text-[36px] font-semibold text-primary mt-1">Internships & Practical Experience</h2>
+        <p class="text-[14px] text-secondary font-medium mt-1">Hands-on work across AI and machine learning internships.</p>
+      </div>
+
+      <div class="max-w-3xl reveal delay-100">
+        <article class="dribbble-card p-6 flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-accent-soft text-accent text-[11px] font-bold">AI & Machine Learning Internship</span>
+              <span class="text-[12px] font-bold text-secondary">Edunet Foundation</span>
+            </div>
+            <h3 class="text-[20px] font-bold text-primary">AI & ML Intern</h3>
+            <p class="text-[13px] font-semibold text-secondary">Edunet Foundation · AICTE & IBM SkillsBuild</p>
+            <ul class="space-y-1.5 text-[13.5px] text-secondary font-medium list-disc pl-5 leading-relaxed">
+              <li>Built and evaluated machine learning pipelines and data preprocessing workflows.</li>
+              <li>Completed internship milestones and documented deliverables with formal offer and completion records.</li>
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t border-tertiary flex flex-wrap gap-2.5">
+            <button onclick="openDocModal('edunet-offer')" class="h-9 px-4 rounded-full bg-primary text-white text-[12px] font-bold hover:bg-primary/90 transition-colors">
+              View Offer Letter ↗
+            </button>
+            <button onclick="openDocModal('edunet-cert')" class="h-9 px-4 rounded-full bg-surface border border-border text-primary text-[12px] font-bold hover:bg-neutral transition-colors">
+              View Completion Certificate ↗
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Skills Section -->
+  <section id="skills" class="py-16 sm:py-20 px-5 sm:px-8 border-b border-tertiary">
+    <div class="max-w-7xl mx-auto space-y-10">
+      <div class="reveal">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-accent">Toolbox</span>
+        <h2 class="text-[28px] sm:text-[36px] font-semibold text-primary mt-1">Skills & Technologies</h2>
+        <p class="text-[14px] text-secondary font-medium mt-1">The languages, data engineering tools, ML frameworks, and platforms I work with.</p>
+      </div>
+
+      <div id="skill-groups-container" class="space-y-8 reveal delay-100">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Academic Performance Section -->
+  <section id="academics" class="py-16 sm:py-24 px-5 sm:px-8 bg-[#F7F5F2] border-b border-tertiary">
+    <div class="max-w-4xl mx-auto">
+      <!-- Centered Header -->
+      <div class="text-center space-y-2.5 reveal">
+        <div class="inline-flex items-center justify-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-coral">
+          <span class="w-1.5 h-1.5 bg-coral inline-block"></span> EDUCATION
+        </div>
+        <h2 class="text-[32px] sm:text-[44px] font-extrabold tracking-tight text-primary uppercase leading-none">
+          ACADEMIC PERFORMANCE
+        </h2>
+        <p class="text-[14px] sm:text-[15px] font-medium text-secondary">
+          B.E. Computer Engineering · LDRP Institute of Technology and Research (KSV).
+        </p>
+      </div>
+
+      <!-- 3 Top Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10 reveal delay-100">
+        <div class="bg-surface rounded-[14px] border border-border/80 px-6 py-7 text-center shadow-[0_2px_10px_rgba(13,12,34,0.02)] hover:-translate-y-0.5 transition-transform">
+          <div class="text-[32px] sm:text-[36px] font-extrabold text-primary leading-none count-up" data-target="6" data-decimals="0">6</div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.14em] text-secondary mt-2.5">SEMESTERS COMPLETED</div>
+        </div>
+
+        <div class="bg-surface rounded-[14px] border border-border/80 px-6 py-7 text-center shadow-[0_2px_10px_rgba(13,12,34,0.02)] hover:-translate-y-0.5 transition-transform">
+          <div class="text-[32px] sm:text-[36px] font-extrabold text-primary leading-none count-up" data-target="7.42" data-decimals="2">7.42</div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.14em] text-secondary mt-2.5">BEST SPI · SEM 6</div>
+        </div>
+
+        <div class="bg-surface rounded-[14px] border border-border/80 px-6 py-7 text-center shadow-[0_2px_10px_rgba(13,12,34,0.02)] hover:-translate-y-0.5 transition-transform">
+          <div class="text-[32px] sm:text-[36px] font-extrabold text-primary leading-none count-up" data-prefix="+" data-target="0.54" data-decimals="2">+0.54</div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.14em] text-secondary mt-2.5">SPI GROWTH SINCE SEM 1</div>
+        </div>
+      </div>
+
+      <!-- 6-Semester Progress Breakdown Panel -->
+      <div id="spi-panel" class="mt-5 bg-surface rounded-[16px] border border-border/80 px-6 sm:px-9 py-2 divide-y divide-tertiary/80 shadow-[0_2px_12px_rgba(13,12,34,0.02)] reveal delay-200">
+        <!-- Rows populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications Section -->
+  <section id="certifications" class="py-16 sm:py-20 px-5 sm:px-8 border-b border-tertiary">
+    <div class="max-w-7xl mx-auto space-y-8">
+      <div class="reveal">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-accent">Verified Credentials</span>
+        <h2 class="text-[28px] sm:text-[36px] font-semibold text-primary mt-1">Certifications & Profiles</h2>
+        <p class="text-[14px] text-secondary font-medium mt-1">Matched to certificates and credentials in <code>public/images</code>.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 reveal delay-100">
+        <!-- Internship Completion Certificate -->
+        <div class="dribbble-card p-5 flex flex-col justify-between group">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-accent-soft text-accent text-[11px] font-bold">Edunet · AICTE · IBM</span>
+              <span class="text-[12px] font-bold text-secondary">Completion</span>
+            </div>
+            <h3 class="text-[17px] font-bold text-primary">AI & ML Internship Completion Certificate</h3>
+            <p class="text-[13px] text-secondary font-medium leading-relaxed">
+              Official completion certificate for the AI & Machine Learning internship program.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-tertiary flex items-center justify-between text-[12px] font-bold text-primary">
+            <button onclick="openDocModal('edunet-cert')" class="hover:text-accent transition-colors">Open Certificate →</button>
+          </div>
+        </div>
+
+        <!-- Cert 1 -->
+        <div class="dribbble-card p-5 flex flex-col justify-between group">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-neutral text-primary text-[11px] font-bold">AI Agents · Vibe Coding</span>
+              <span class="text-[12px] font-bold text-secondary">Certificate</span>
+            </div>
+            <h3 class="text-[17px] font-bold text-primary">5-Day AI Agents: Intensive Vibe Coding Course</h3>
+            <p class="text-[13px] text-secondary font-medium leading-relaxed">
+              Completed intensive training focused on AI agents, workflow automation, and rapid AI-assisted application building.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-tertiary flex items-center justify-between text-[12px] font-bold text-primary">
+            <button onclick="openDocModal('vibe-coding-cert')" class="hover:text-accent transition-colors">Open Certificate →</button>
+          </div>
+        </div>
+
+        <!-- Cert 2 -->
+        <div class="dribbble-card p-5 flex flex-col justify-between group">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-neutral text-primary text-[11px] font-bold">IBM · Credly</span>
+              <span class="text-[12px] font-bold text-secondary">Credential</span>
+            </div>
+            <h3 class="text-[17px] font-bold text-primary">AI Fundamentals — IBM Credly</h3>
+            <p class="text-[13px] text-secondary font-medium leading-relaxed">
+              Verified foundational credential covering artificial intelligence concepts, machine learning basics, and practical AI applications.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-tertiary flex items-center justify-between text-[12px] font-bold text-primary">
+            <button onclick="openDocModal('ibm-ai-cert')" class="hover:text-accent transition-colors">Open Certificate →</button>
+          </div>
+        </div>
+
+        <!-- Cert 3 -->
+        <div class="dribbble-card p-5 flex flex-col justify-between group">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-neutral text-primary text-[11px] font-bold">GeeksforGeeks</span>
+              <span class="text-[12px] font-bold text-secondary">Certificate</span>
+            </div>
+            <h3 class="text-[17px] font-bold text-primary">Data Analytics — GeeksforGeeks</h3>
+            <p class="text-[13px] text-secondary font-medium leading-relaxed">
+              Certificate covering data cleaning, exploratory data analysis, statistical summaries, and analytical reporting.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-tertiary flex items-center justify-between text-[12px] font-bold text-primary">
+            <button onclick="openDocModal('gfg-analytics')" class="hover:text-accent transition-colors">Open Certificate →</button>
+          </div>
+        </div>
+
+        <!-- Cert 4 -->
+        <div class="dribbble-card p-5 flex flex-col justify-between group">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-neutral text-primary text-[11px] font-bold">Deloitte · Forage</span>
+              <span class="text-[12px] font-bold text-secondary">Job Simulation</span>
+            </div>
+            <h3 class="text-[17px] font-bold text-primary">Deloitte Data Analytics Virtual Job Simulation</h3>
+            <p class="text-[13px] text-secondary font-medium leading-relaxed">
+              Completed virtual job simulation tasks involving data analysis, business insights, and reporting workflows.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-tertiary flex items-center justify-between text-[12px] font-bold text-primary">
+            <button onclick="openDocModal('deloitte-sim')" class="hover:text-accent transition-colors">Open Certificate →</button>
+          </div>
+        </div>
+
+        <!-- Cert 5 -->
+        <div class="dribbble-card p-5 flex flex-col justify-between group">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-neutral text-primary text-[11px] font-bold">NPTEL · SWAYAM</span>
+              <span class="text-[12px] font-bold text-secondary">Certificate</span>
+            </div>
+            <h3 class="text-[17px] font-bold text-primary">Python for Data Science</h3>
+            <p class="text-[13px] text-secondary font-medium leading-relaxed">
+              Certified coursework covering Python data structures, numerical computing, statistical methods, and data analysis.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-tertiary flex items-center justify-between text-[12px] font-bold text-primary">
+            <button onclick="openDocModal('nptel-python')" class="hover:text-accent transition-colors">Open Certificate →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section (Web3Forms direct submit) -->
+  <section id="contact" class="py-16 sm:py-24 px-5 sm:px-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <!-- Left Contact Info -->
+      <div class="lg:col-span-5 space-y-6 reveal">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-accent">Let's Connect</span>
+        <h2 class="text-[32px] sm:text-[40px] font-semibold leading-[1.15] text-primary">
+          Request private repo access or start a conversation.
+        </h2>
+        <p class="text-[15px] text-secondary font-medium leading-relaxed">
+          Looking for a Data Science, ML, or Analytics Engineering intern/graduate? Send a direct message using the form or connect via WhatsApp / phone.
+        </p>
+
+        <div class="space-y-3 pt-2">
+          <a href="mailto:manavoza4@gmail.com" class="dribbble-card p-4 flex items-center justify-between group">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-secondary">Direct Email</p>
+              <p class="text-[15px] font-bold text-primary group-hover:text-accent transition-colors">manavoza4@gmail.com</p>
+            </div>
+            <span class="h-8 px-3.5 rounded-full bg-neutral text-[12px] font-bold text-primary flex items-center">Mail ↗</span>
+          </a>
+
+          <a href="https://wa.me/919974893225?text=Hi%20Manav%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="dribbble-card p-4 flex items-center justify-between group">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-secondary">Phone & WhatsApp</p>
+              <p class="text-[15px] font-bold text-primary group-hover:text-accent transition-colors">+91 99748 93225</p>
+            </div>
+            <span class="h-8 px-3.5 rounded-full bg-accent-soft text-[12px] font-bold text-accent flex items-center">WhatsApp ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Web3Forms Contact Form -->
+      <div class="lg:col-span-7 reveal delay-100">
+        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate class="dribbble-card p-6 sm:p-8 space-y-5">
+          <!-- REPLACE YOUR WEB3FORMS ACCESS KEY BELOW -->
+          <input type="hidden" name="access_key" value="268917ce-3ada-4e6c-b4ea-2034eee66208">
+          <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="sender-name" class="text-[12px] font-bold text-primary">Your Name*</label>
+              <input id="sender-name" name="name" type="text" required placeholder="e.g. Rohan Sharma"
+                class="w-full h-[48px] px-5 rounded-full bg-neutral border border-transparent focus:border-border focus:bg-surface focus:outline-none text-[14px] font-medium text-primary" />
+            </div>
+            <div class="space-y-1.5">
+              <label for="sender-email" class="text-[12px] font-bold text-primary">Your Email*</label>
+              <input id="sender-email" name="email" type="email" required placeholder="name@company.com"
+                class="w-full h-[48px] px-5 rounded-full bg-neutral border border-transparent focus:border-border focus:bg-surface focus:outline-none text-[14px] font-medium text-primary" />
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="inquiry-topic" class="text-[12px] font-bold text-primary">Inquiry Purpose</label>
+            <select id="inquiry-topic" name="subject"
+              class="w-full h-[48px] px-5 rounded-full bg-neutral border border-transparent focus:border-border focus:bg-surface focus:outline-none text-[14px] font-medium text-primary">
+              <option value="Internship / Full-Time Role">Internship / Full-Time Opportunity</option>
+              <option value="Private Repository Access">Request Private GitHub Repository Access</option>
+              <option value="Project Collaboration">Data Science / ML Project Collaboration</option>
+              <option value="General Inquiry">General Inquiry</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="sender-message" class="text-[12px] font-bold text-primary">Message*</label>
+            <textarea id="sender-message" name="message" rows="4" required placeholder="Mention the repository name, role details, or project scope..."
+              class="w-full p-5 rounded-[20px] bg-neutral border border-transparent focus:border-border focus:bg-surface focus:outline-none text-[14px] font-medium text-primary resize-none"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button id="submit-btn" type="submit"
+              class="h-[44px] px-7 rounded-full bg-primary hover:bg-primary/90 text-white text-[13px] font-bold transition-all">
+              Send Message
+            </button>
+            <button type="button" onclick="sendViaWhatsApp()"
+              class="h-[44px] px-6 rounded-full bg-surface border border-border hover:bg-neutral text-primary text-[13px] font-bold transition-colors">
+              Send via WhatsApp
+            </button>
+          </div>
+          <p id="form-feedback" role="status" aria-live="polite" class="text-[12px] font-semibold hidden"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-tertiary py-8 px-5 sm:px-8 bg-neutral/40">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] font-semibold text-secondary">
+      <p>© 2026 Oza Manav Maheshkumar</p>
+      <div class="flex items-center gap-5">
+        <a href="./images/resume.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">Resume</a>
+        <a href="https://github.com/manavoza4-143" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/manav-oza-7ba054286/" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors">LinkedIn</a>
+        <a href="mailto:manavoza4@gmail.com" class="hover:text-primary transition-colors">manavoza4@gmail.com</a>
+        <a href="tel:+919974893225" class="hover:text-primary transition-colors">+91 99748 93225</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Architecture Modal -->
+  <div id="project-modal" class="modal-backdrop fixed inset-0 z-50 bg-primary/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="modal-dialog bg-surface rounded-[16px] border border-border max-w-xl w-full p-6 sm:p-7 space-y-5 shadow-xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="pm-badge" class="px-3 py-1 rounded-full bg-accent-soft text-accent text-[11px] font-bold">Category</span>
+          <h3 id="pm-title" class="text-[22px] font-bold text-primary mt-2">Project Title</h3>
+        </div>
+        <button onclick="closeProjectModal()" class="w-8 h-8 rounded-full bg-neutral hover:bg-tertiary flex items-center justify-center text-primary font-bold">✕</button>
+      </div>
+
+      <img id="pm-image" src="" alt="" class="w-full h-48 object-cover rounded-[10px] border border-border" />
+
+      <p id="pm-desc" class="text-[14px] text-secondary font-medium leading-relaxed"></p>
+
+      <div class="space-y-2">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-secondary">Architecture & Key Highlights</p>
+        <ul id="pm-highlights" class="space-y-1.5 text-[13px] font-medium text-primary list-disc pl-5"></ul>
+      </div>
+
+      <div id="pm-tags" class="flex flex-wrap gap-2 pt-1"></div>
+
+      <div class="pt-4 border-t border-tertiary flex flex-wrap items-center justify-between gap-3">
+        <a id="pm-github-link" href="https://github.com/manavoza4-143" target="_blank" rel="noopener noreferrer"
+           class="h-[40px] px-5 rounded-full bg-primary text-white text-[12px] font-bold inline-flex items-center gap-2 hover:bg-primary/90">
+          Open on GitHub ↗
+        </a>
+        <button id="pm-request-btn"
+           class="h-[40px] px-5 rounded-full bg-neutral hover:bg-tertiary text-primary text-[12px] font-bold">
+          Request Private Repo / Demo Access
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Openable Offer Letter & Certificate Viewer Modal -->
+  <div id="doc-modal" class="modal-backdrop fixed inset-0 z-50 bg-primary/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="modal-dialog bg-surface rounded-[16px] border border-border max-w-3xl w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-tertiary flex items-center justify-between gap-4">
+        <div>
+          <span id="dm-badge" class="px-2.5 py-0.5 rounded-full bg-accent-soft text-accent text-[11px] font-bold">Document</span>
+          <h3 id="dm-title" class="text-[18px] font-bold text-primary mt-1">Document Title</h3>
+        </div>
+        <button onclick="closeDocModal()" class="w-8 h-8 rounded-full bg-neutral hover:bg-tertiary flex items-center justify-center text-primary font-bold">✕</button>
+      </div>
+
+      <div class="bg-neutral p-5 overflow-y-auto flex-1 space-y-4">
+        <img id="dm-image" src="" alt="Certificate or Offer Document" class="w-full max-h-[55vh] object-contain rounded-[8px] bg-surface border border-border mx-auto"
+             onerror="this.style.display='none'; document.getElementById('dm-summary-box').classList.remove('hidden');" />
+        <div id="dm-summary-box" class="bg-surface rounded-[12px] border border-border p-5 space-y-2 hidden">
+          <p id="dm-org" class="text-[12px] font-bold uppercase tracking-wider text-accent"></p>
+          <p id="dm-desc" class="text-[14px] text-primary font-medium leading-relaxed"></p>
+          <p id="dm-path-note" class="text-[12px] text-secondary"></p>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 border-t border-tertiary flex items-center justify-between gap-3 bg-surface">
+        <span id="dm-file-caption" class="text-[12px] font-medium text-secondary truncate"></span>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <a id="dm-external-link" href="#" target="_blank" rel="noopener noreferrer"
+             class="h-9 px-4 rounded-full bg-primary text-white text-[12px] font-bold inline-flex items-center hover:bg-primary/90">
+            Open File ↗
+          </a>
+          <button onclick="closeDocModal()" class="h-9 px-4 rounded-full bg-neutral hover:bg-tertiary text-[12px] font-bold text-primary">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const devicon = name => `https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${name}/${name}-original.svg`;
+    const svgData = svg => 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg.trim());
+
+    function makeProjectArt(title, tag, bg, accent) {
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;' }[c]));
+      return svgData(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+          <rect width="800" height="500" fill="${bg}"/>
+          <circle cx="660" cy="95" r="190" fill="${accent}" fill-opacity="0.22"/>
+          <rect x="42" y="42" width="716" height="416" rx="18" fill="#FFFFFF" stroke="#E5E7EB"/>
+          <rect x="42" y="42" width="716" height="38" rx="12" fill="#F6F6F9"/>
+          <circle cx="68" cy="61" r="5" fill="#FF1C0C"/>
+          <circle cx="86" cy="61" r="5" fill="#F59E0B"/>
+          <circle cx="104" cy="61" r="5" fill="#22C55E"/>
+          <text x="68" y="126" fill="#0D0C22" font-family="Arial,sans-serif" font-size="28" font-weight="700">${esc(title)}</text>
+          <text x="68" y="156" fill="#6E6D7A" font-family="Arial,sans-serif" font-size="15">${esc(tag)}</text>
+          <rect x="68" y="184" width="310" height="125" rx="12" fill="${accent}"/>
+          <rect x="398" y="184" width="334" height="125" rx="12" fill="#F6F6F9" stroke="#E5E7EB"/>
+          <rect x="68" y="328" width="664" height="100" rx="12" fill="#F6F6F9" stroke="#E5E7EB"/>
+        </svg>
+      `);
+    }
+
+    // 1. Academic Data
+    const semesters = [
+      { sem: 1, title: "1st Semester", period: "Dec 2023 · KSV Exam", spi: 6.88, cpi: 6.88, highest: false },
+      { sem: 2, title: "2nd Semester", period: "May 2024 · KSV Exam", spi: 6.40, cpi: 6.64, highest: false },
+      { sem: 3, title: "3rd Semester", period: "Apr 2025 · KSV Exam", spi: 6.58, cpi: 6.62, highest: false },
+      { sem: 4, title: "4th Semester", period: "Apr 2025 · KSV Exam", spi: 6.67, cpi: 6.63, highest: false },
+      { sem: 5, title: "5th Semester", period: "Nov 2025 · KSV Exam", spi: 7.17, cpi: 6.74, highest: false },
+      { sem: 6, title: "6th Semester", period: "Apr 2026 · KSV Exam", spi: 7.42, cpi: 6.85, highest: true }
+    ];
+
+    const spiPanel = document.getElementById("spi-panel");
+    spiPanel.innerHTML = semesters.map((s) => `
+      <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-[8px] px-2 -mx-2">
+        <div class="sm:w-[210px] shrink-0">
+          <div class="flex items-center gap-2">
+            <span class="text-[15px] font-bold text-primary">${s.title}</span>
+            ${s.highest ? `<span class="px-2 py-0.5 rounded-full bg-coral text-white text-[9px] font-extrabold tracking-wider uppercase">HIGHEST</span>` : ''}
+          </div>
+          <div class="mt-0.5">
+            <span class="text-[12px] font-medium text-secondary">${s.period}</span>
+          </div>
+        </div>
+
+        <div class="flex-1 sm:px-4">
+          <div class="w-full h-[7px] rounded-full bg-coral-track overflow-hidden">
+            <div class="spi-bar-fill h-full rounded-full bg-coral" data-width="${(s.spi * 10).toFixed(1)}%"></div>
+          </div>
+        </div>
+
+        <div class="sm:w-[115px] text-left sm:text-right shrink-0 flex sm:block items-baseline justify-between">
+          <div>
+            <span class="text-[18px] font-extrabold text-primary">${s.spi.toFixed(2)}</span>
+            <span class="text-[12px] font-medium text-secondary"> / 10</span>
+          </div>
+          <div class="text-[11px] font-semibold text-secondary">CPI ${s.cpi.toFixed(2)}</div>
+        </div>
+      </div>
+    `).join("");
+
+    // 2. Projects Data
+    const projects = [
+      {
+        title: "Tenetic Comscore Analytics",
+        category: "data-eng",
+        categoryLabel: "Data Engineering",
+        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80",
+        fallbackArt: makeProjectArt("Tenetic Comscore Analytics", "Databricks · PySpark · Unity Catalog", "#0D0C22", "#FF1C0C"),
+        summary: "Medallion lakehouse pipeline built on Databricks & PySpark with Unity Catalog governance and CI/CD workflows.",
+        highlights: [
+          "Implemented multi-hop Bronze, Silver, and Gold Delta Lake transformations in PySpark.",
+          "Configured Unity Catalog schema governance, lineage tracking, and automated CI/CD checks.",
+          "Optimized partitioning and query performance for large-scale media audience telemetry."
+        ],
+        tags: ["Databricks", "PySpark", "Unity Catalog", "Delta Lake", "CI/CD"],
+        repoUrl: "https://github.com/manavoza4-143"
+      },
+      {
+        title: "Agri-Smart Precision Platform",
+        category: "ml",
+        categoryLabel: "Machine Learning & AI",
+        image: "https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&w=1000&q=80",
+        fallbackArt: makeProjectArt("Agri-Smart Platform", "CNN Soil · RandomForest · Fertilizer", "#14261C", "#22C55E"),
+        summary: "End-to-end agricultural intelligence app featuring deep learning soil classification, top-5 crop recommendations, and fertilizer optimization.",
+        highlights: [
+          "Trained CNN soil image classifier alongside a RandomForestClassifier for top-5 crop recommendations.",
+          "Engineered fertilizer recommendation engine on 4,500 soil records using pure agronomic nutrient features.",
+          "Built responsive ReactJS & Node.js interface for real-time farmer decision support."
+        ],
+        tags: ["Python", "TensorFlow", "RandomForest", "ReactJS", "Node.js"],
+        repoUrl: "https://github.com/manavoza4-143"
+      },
+      {
+        title: "Identity Trust & KYC Risk Framework",
+        category: "ml",
+        categoryLabel: "Machine Learning & AI",
+        image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1000&q=80",
+        fallbackArt: makeProjectArt("Identity Trust Framework", "ATO & KYC Fraud Risk Scoring", "#1D1628", "#FF1C0C"),
+        summary: "Privacy-first risk scoring architecture engineered for real-time account takeover (ATO) and KYC fraud detection.",
+        highlights: [
+          "Designed modular repository structure separating feature extraction, risk scoring, and policy rules.",
+          "Evaluated behavioral velocity signals and anomaly patterns without exposing raw PII.",
+          "Built explainable risk thresholds ready for API integration."
+        ],
+        tags: ["Python", "Scikit-learn", "Fraud Detection", "System Design"],
+        repoUrl: "https://github.com/manavoza4-143"
+      },
+      {
+        title: "Customer Churn Prediction Engine",
+        category: "ml",
+        categoryLabel: "Machine Learning & AI",
+        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80",
+        fallbackArt: makeProjectArt("Customer Churn Engine", "RandomForest · Flask API · Streamlit", "#0D0C22", "#E86144"),
+        summary: "Production churn propensity pipeline with scikit-learn RandomForest, Flask REST API (/predict), and Streamlit dashboard.",
+        highlights: [
+          "Built reproducible preprocessing and RandomForestClassifier pipeline on Telco Customer Churn data.",
+          "Deployed low-latency /predict REST endpoint using Python Flask.",
+          "Created interactive Streamlit dashboard for retention team scenario simulation."
+        ],
+        tags: ["Scikit-learn", "Flask API", "Streamlit", "Pandas"],
+        repoUrl: "https://github.com/manavoza4-143"
+      },
+      {
+        title: "Retail Sales Forecasting System",
+        category: "ml",
+        categoryLabel: "Machine Learning & AI",
+        image: "https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=1000&q=80",
+        fallbackArt: makeProjectArt("Retail Sales Forecasting", "XGBoost · Lag & Rolling Features", "#141D2E", "#188DFB"),
+        summary: "Time-series demand forecasting powered by lag/rolling window features, tuned XGBoost, and interactive UI.",
+        highlights: [
+          "Engineered multi-horizon lag features and rolling statistical aggregations on Superstore sales data.",
+          "Tuned XGBoost hyperparameters to minimize RMSE across seasonal retail cycles.",
+          "Packaged inference service with Flask and visual forecasting charts in Streamlit."
+        ],
+        tags: ["XGBoost", "Time-Series", "Flask", "Streamlit"],
+        repoUrl: "https://github.com/manavoza4-143"
+      },
+      {
+        title: "Zomato & YouTube EDA + Power BI",
+        category: "analytics",
+        categoryLabel: "EDA & BI Dashboards",
+        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=75",
+        fallbackArt: makeProjectArt("Zomato & YouTube EDA", "Exploratory Analysis & Power BI", "#1F1B18", "#FF1C0C"),
+        summary: "Comprehensive exploratory data analysis case studies paired with interactive Power BI executive dashboards.",
+        highlights: [
+          "Cleaned and analyzed Zomato restaurant pricing, ratings, and delivery dynamics across cities.",
+          "Modeled YouTube engagement metrics, publish-time correlations, and retention KPIs.",
+          "Built drill-through Power BI reports for non-technical stakeholders."
+        ],
+        tags: ["Power BI", "Pandas", "Seaborn", "EDA"],
+        repoUrl: "https://github.com/manavoza4-143"
+      },
+      {
+        title: "Digital Pharmacy Management System",
+        category: "fullstack",
+        categoryLabel: "Full-Stack Web",
+        image: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1000&q=80",
+        fallbackArt: makeProjectArt("Pharmacy Management System", "Python Flask · MySQL · RBAC", "#0D1E26", "#188DFB"),
+        summary: "Role-based pharmacy inventory, prescription, and billing web platform backed by normalized MySQL schemas.",
+        highlights: [
+          "Designed normalized relational ER schema in MySQL with strict referential integrity.",
+          "Implemented role-based access control (Admin, Pharmacist, Staff) in Python Flask.",
+          "Streamlined stock alerts, batch expiry tracking, and invoice generation."
+        ],
+        tags: ["Python Flask", "MySQL", "RBAC", "HTML/CSS"],
+        repoUrl: "https://github.com/manavoza4-143"
+      }
+    ];
+
+    const projectsGrid = document.getElementById("projects-grid");
+    let currentFilter = "all";
+    let currentSearch = "";
+
+    function renderProjects() {
+      const filtered = projects.filter(p => {
+        const matchesCat = currentFilter === "all" || p.category === currentFilter;
+        const q = currentSearch.toLowerCase();
+        const matchesQuery = !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.summary.toLowerCase().includes(q) ||
+          p.tags.some(t => t.toLowerCase().includes(q));
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        projectsGrid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-neutral rounded-[12px] border border-border">
+            <p class="text-[16px] font-bold text-primary">No matching projects found</p>
+            <p class="text-[13px] text-secondary mt-1">Try clearing your search filter or selecting "All Projects".</p>
+          </div>
+        `;
+        return;
+      }
+
+      projectsGrid.innerHTML = filtered.map((p) => {
+        const originalIndex = projects.indexOf(p);
+        return `
+          <article onclick="openProjectModal(${originalIndex})" class="dribbble-card p-5 flex flex-col justify-between cursor-pointer group">
+            <div class="space-y-3.5">
+              <div class="project-thumb-wrap">
+                <img src="${p.image}" alt="" class="project-thumb-back" loading="lazy" onerror="this.onerror=null;this.src='${p.fallbackArt}';" />
+                <img src="${p.image}" alt="${p.title} preview" class="project-thumb-front" loading="lazy" onerror="this.onerror=null;this.src='${p.fallbackArt}';" />
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-neutral text-[11px] font-bold text-secondary group-hover:bg-accent-soft group-hover:text-accent transition-colors">
+                  ${p.categoryLabel}
+                </span>
+                <span class="text-[12px] font-bold text-secondary group-hover:text-primary transition-colors">Inspect →</span>
+              </div>
+
+              <h3 class="text-[18px] font-bold text-primary group-hover:text-accent transition-colors leading-snug">
+                ${p.title}
+              </h3>
+
+              <p class="text-[13px] font-medium text-secondary leading-relaxed">
+                ${p.summary}
+              </p>
+            </div>
+
+            <div class="mt-5 pt-3.5 border-t border-tertiary flex flex-wrap gap-1.5">
+              ${p.tags.map(t => `<span class="px-2.5 py-0.5 rounded-full bg-neutral text-[11px] font-semibold text-primary">${t}</span>`).join("")}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    renderProjects();
+
+    // 3. Skills Section
+    const skillGroups = [
+      [
+        "Languages & Querying",
+        [
+          ["Python", devicon("python")],
+          ["SQL", devicon("mysql")],
+          ["C++", devicon("cplusplus")],
+          ["C", devicon("c")],
+          ["Java", devicon("java")],
+          ["JavaScript", devicon("javascript")]
+        ]
+      ],
+      [
+        "Machine Learning & Data Science",
+        [
+          ["NumPy", devicon("numpy")],
+          ["Pandas", devicon("pandas")],
+          ["Scikit-learn", "https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg"],
+          ["TensorFlow", devicon("tensorflow")],
+          ["Keras", devicon("keras")],
+          ["Matplotlib", devicon("python")]
+        ]
+      ],
+      [
+        "Data Engineering & BI",
+        [
+          ["Apache Spark", devicon("apachespark")],
+          ["PostgreSQL", devicon("postgresql")],
+          ["MySQL", devicon("mysql")],
+          ["Docker", devicon("docker")],
+          ["Git", devicon("git")],
+          ["GitHub", devicon("github")]
+        ]
+      ],
+      [
+        "Backend & Web Frameworks",
+        [
+          ["Flask", devicon("flask")],
+          ["FastAPI", devicon("fastapi")],
+          ["React", devicon("react")],
+          ["Node.js", devicon("nodejs")],
+          ["HTML5", devicon("html5")],
+          ["CSS3", devicon("css3")]
+        ]
+      ]
+    ];
+
+    document.getElementById("skill-groups-container").innerHTML = skillGroups.map(([groupTitle, items]) => `
+      <div class="dribbble-card p-6 space-y-4">
+        <h3 class="text-[12px] font-bold uppercase tracking-wider text-accent">${groupTitle}</h3>
+        <div class="skill-grid">
+          ${items.map(([label, iconUrl]) => `
+            <div class="skill-node">
+              <div class="skill-icon-box">
+                <img src="${iconUrl}" alt="${label}" loading="lazy" width="30" height="30" />
+              </div>
+              <span class="text-[12px] font-semibold text-primary">${label}</span>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `).join("");
+
+    // Filter Buttons Logic
+    document.querySelectorAll(".filter-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-tab").forEach(b => {
+          b.classList.remove("bg-primary", "text-white", "font-bold");
+          b.classList.add("bg-surface", "border", "border-border", "text-primary", "font-semibold");
+        });
+        btn.classList.remove("bg-surface", "border", "border-border", "text-primary", "font-semibold");
+        btn.classList.add("bg-primary", "text-white", "font-bold");
+        currentFilter = btn.dataset.filter;
+        renderProjects();
+      });
+    });
+
+    // Search Input Logic
+    document.getElementById("project-search").addEventListener("input", (e) => {
+      currentSearch = e.target.value;
+      renderProjects();
+    });
+
+    // 4. Project Modal Logic
+    const projectModal = document.getElementById("project-modal");
+    function openProjectModal(index) {
+      const p = projects[index];
+      document.getElementById("pm-badge").textContent = p.categoryLabel;
+      document.getElementById("pm-title").textContent = p.title;
+      const pmImg = document.getElementById("pm-image");
+      pmImg.src = p.image;
+      pmImg.alt = `${p.title} preview`;
+      pmImg.onerror = () => { pmImg.onerror = null; pmImg.src = p.fallbackArt; };
+      document.getElementById("pm-desc").textContent = p.summary;
+      document.getElementById("pm-highlights").innerHTML = p.highlights.map(h => `<li>${h}</li>`).join("");
+      document.getElementById("pm-tags").innerHTML = p.tags.map(t => `<span class="px-3 py-1 rounded-full bg-neutral text-[11px] font-bold text-primary">${t}</span>`).join("");
+      document.getElementById("pm-github-link").href = p.repoUrl;
+      document.getElementById("pm-request-btn").onclick = () => {
+        closeProjectModal();
+        openContactModal(`Repo / Demo Access: ${p.title}`);
+      };
+      projectModal.classList.add("open");
+    }
+    function closeProjectModal() {
+      projectModal.classList.remove("open");
+    }
+    projectModal.addEventListener("click", (e) => {
+      if (e.target === projectModal) closeProjectModal();
+    });
+
+    // 5. Openable Document Modal matched to ./images/* filenames
+    const docsMap = {
+      "edunet-offer": {
+        badge: "Offer Letter",
+        title: "Edunet AI & ML Internship — Offer Letter",
+        org: "Edunet Foundation · AICTE & IBM SkillsBuild",
+        desc: "Official offer letter for the AI & Machine Learning internship program.",
+        image: "./images/edunet aiml internship offer letter.jpg",
+        link: "./images/edunet%20aiml%20internship%20offer%20letter.jpg",
+        caption: "./images/edunet aiml internship offer letter.jpg"
+      },
+      "edunet-cert": {
+        badge: "Completion Certificate",
+        title: "Edunet AI & ML Internship — Completion Certificate",
+        org: "Edunet Foundation · AICTE & IBM SkillsBuild",
+        desc: "Official completion certificate for the AI & Machine Learning internship program.",
+        image: "./images/edunet aiml internship completion certification.jpg",
+        link: "./images/edunet%20aiml%20internship%20completion%20certification.jpg",
+        caption: "./images/edunet aiml internship completion certification.jpg"
+      },
+      "vibe-coding-cert": {
+        badge: "Completion Certificate",
+        title: "5-Day AI Agents: Intensive Vibe Coding Course",
+        org: "AI Agents Intensive Course",
+        desc: "Certificate of completion for the 5-Day AI Agents Intensive Vibe Coding Course.",
+        image: "./images/5-Day AI Agents_ Intensive Vibe Coding Course.png",
+        link: "./images/5-Day%20AI%20Agents_%20Intensive%20Vibe%20Coding%20Course.png",
+        caption: "./images/5-Day AI Agents_ Intensive Vibe Coding Course.png"
+      },
+      "ibm-ai-cert": {
+        badge: "Verified Credential",
+        title: "AI Fundamentals — IBM Credly",
+        org: "IBM / Credly",
+        desc: "Verified foundational AI credential from IBM via Credly.",
+        image: "./images/AI FUNDAMNETAL CREADLY IBM.png",
+        link: "./images/AI%20FUNDAMNETAL%20CREADLY%20IBM.png",
+        caption: "./images/AI FUNDAMNETAL CREADLY IBM.png"
+      },
+      "gfg-analytics": {
+        badge: "Certificate",
+        title: "Data Analytics — GeeksforGeeks",
+        org: "GeeksforGeeks",
+        desc: "Certificate of completion for Data Analytics.",
+        image: "./images/data-analytics geeks for geeks.png",
+        link: "./images/data-analytics%20geeks%20for%20geeks.png",
+        caption: "./images/data-analytics geeks for geeks.png"
+      },
+      "deloitte-sim": {
+        badge: "Job Simulation",
+        title: "Deloitte Data Analytics Virtual Job Simulation",
+        org: "Deloitte",
+        desc: "Certificate for completing the Deloitte Data Analytics Virtual Job Simulation.",
+        image: "./images/delloite data analytics vertual job simulation.jpg",
+        link: "./images/delloite%20data%20analytics%20vertual%20job%20simulation.jpg",
+        caption: "./images/delloite data analytics vertual job simulation.jpg"
+      },
+      "nptel-python": {
+        badge: "Certificate",
+        title: "Python for Data Science — NPTEL",
+        org: "NPTEL / SWAYAM",
+        desc: "Certificate for Python for Data Science.",
+        image: "./images/nptel pytho n for data science.jpg",
+        link: "./images/nptel%20pytho%20n%20for%20data%20science.jpg",
+        caption: "./images/nptel pytho n for data science.jpg"
+      }
+    };
+
+    const docModal = document.getElementById("doc-modal");
+    function openDocModal(key) {
+      const d = docsMap[key];
+      if (!d) return;
+      document.getElementById("dm-badge").textContent = d.badge;
+      document.getElementById("dm-title").textContent = d.title;
+      document.getElementById("dm-org").textContent = d.org;
+      document.getElementById("dm-desc").textContent = d.desc;
+      document.getElementById("dm-path-note").textContent = `File path: ${d.caption}`;
+      document.getElementById("dm-file-caption").textContent = d.caption;
+      document.getElementById("dm-external-link").href = d.link;
+
+      const img = document.getElementById("dm-image");
+      const summaryBox = document.getElementById("dm-summary-box");
+      img.style.display = "block";
+      summaryBox.classList.add("hidden");
+      img.onerror = () => {
+        img.style.display = "none";
+        summaryBox.classList.remove("hidden");
+      };
+      img.src = d.image;
+      img.alt = d.title;
+
+      docModal.classList.add("open");
+    }
+    function closeDocModal() {
+      docModal.classList.remove("open");
+    }
+    docModal.addEventListener("click", (e) => {
+      if (e.target === docModal) closeDocModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeProjectModal();
+        closeDocModal();
+      }
+    });
+
+    // 6. Web3Forms Direct Submission & WhatsApp Helper
+    function openContactModal(prefillSubject) {
+      const contactSec = document.getElementById("contact");
+      const topicSelect = document.getElementById("inquiry-topic");
+      const msgBox = document.getElementById("sender-message");
+      topicSelect.value = "Private Repository Access";
+      msgBox.value = `Hi Manav,\n\nI would like to request access / discuss details regarding: ${prefillSubject}.\n\nBest regards,`;
+      contactSec.scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("sender-name").focus(), 500);
+    }
+
+    const contactForm = document.getElementById("contact-form");
+    const feedbackEl = document.getElementById("form-feedback");
+    const submitBtn = document.getElementById("submit-btn");
+
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        return;
+      }
+
+      const originalLabel = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+      feedbackEl.className = "text-[12px] font-semibold hidden";
+      feedbackEl.textContent = "";
+
+      try {
+        const res = await fetch(contactForm.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(contactForm)
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          feedbackEl.className = "text-[12px] font-semibold text-success";
+          feedbackEl.textContent = "Message sent successfully.";
+          contactForm.reset();
+        } else {
+          throw new Error(data.message || "Submission failed");
+        }
+      } catch (err) {
+        feedbackEl.className = "text-[12px] font-semibold text-error";
+        feedbackEl.textContent = "Could not send message. Please check your Web3Forms access key or try again.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      }
+    });
+
+    function sendViaWhatsApp() {
+      const name = document.getElementById("sender-name").value.trim() || "Visitor";
+      const topic = document.getElementById("inquiry-topic").value;
+      const message = document.getElementById("sender-message").value.trim() || "Hi Manav, I'd like to connect regarding your portfolio.";
+      const text = encodeURIComponent(`Hi Manav, I'm ${name} (${topic}).\n\n${message}`);
+      window.open(`https://wa.me/919974893225?text=${text}`, "_blank", "noopener,noreferrer");
+    }
+
+    // 7. Scroll Progress, Reveal Observer & Animated Academic Counters/Bars
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById("scroll-progress").style.width = `${pct}%`;
+    });
+
+    let academicsAnimated = false;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+
+          if (entry.target.id === "spi-panel" && !academicsAnimated) {
+            academicsAnimated = true;
+            document.querySelectorAll(".spi-bar-fill").forEach((bar, i) => {
+              setTimeout(() => {
+                bar.style.width = bar.dataset.width;
+              }, i * 90);
+            });
+            animateCounters();
+          }
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    function animateCounters() {
+      document.querySelectorAll(".count-up").forEach(el => {
+        const target = parseFloat(el.dataset.target);
+        const decimals = parseInt(el.dataset.decimals, 10);
+        const prefix = el.dataset.prefix || "";
+        const duration = 1000;
+        const startTime = performance.now();
+
+        function tick(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const val = (target * eased).toFixed(decimals);
+          el.textContent = `${prefix}${val}`;
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+  </script>
+</body>
+</html>
