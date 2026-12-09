@@ -1,0 +1,10 @@
+{
+  "name": "manav-oza-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal Portfolio Website for Oza Manav Maheshkumar — Data Science, ML & Computer Engineering",
+  "scripts": {
+    "dev": "npx serve public",
+    "build": "echo 'Static build ready in public/'"
+  }
+}
